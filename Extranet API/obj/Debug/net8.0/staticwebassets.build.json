@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "oAIg2V73bXjXsX95i4qiNFlegzwTWW/TAgTHh1cRXrc=",
+  "Source": "Extranet API",
+  "BasePath": "_content/Extranet API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "Extranet API\\wwwroot",
+      "Source": "Extranet API",
+      "ContentRoot": "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\wwwroot\\",
+      "BasePath": "_content/Extranet API",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\wwwroot\\images\\testimg.jpg",
+      "SourceId": "Extranet API",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\wwwroot\\",
+      "BasePath": "_content/Extranet API",
+      "RelativePath": "images/testimg.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\images\\testimg.jpg"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\wwwroot\\images\\testimg.jpg",
+      "PackagePath": "staticwebassets\\images\\testimg.jpg"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.Extranet API.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.Extranet API.props",
+      "PackagePath": "build\\Extranet API.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.Extranet API.props",
+      "PackagePath": "buildMultiTargeting\\Extranet API.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.Extranet API.props",
+      "PackagePath": "buildTransitive\\Extranet API.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
