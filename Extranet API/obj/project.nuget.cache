@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "MSkS9UXAgXE=",
+  "dgSpecHash": "MQY8fz8hlyI=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\Extranet API.csproj",
+  "projectFilePath": "D:\\Projects\\Extranet API\\Extranet API\\Extranet API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Mehmood Ansari\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\Mehmood Ansari\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

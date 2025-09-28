@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\Extranet API.csproj": {}
+    "D:\\Projects\\Extranet API\\Extranet API\\Extranet API.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\Extranet API.csproj": {
+    "D:\\Projects\\Extranet API\\Extranet API\\Extranet API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\Extranet API.csproj",
+        "projectUniqueName": "D:\\Projects\\Extranet API\\Extranet API\\Extranet API.csproj",
         "projectName": "Extranet API",
-        "projectPath": "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\Extranet API.csproj",
+        "projectPath": "D:\\Projects\\Extranet API\\Extranet API\\Extranet API.csproj",
         "packagesPath": "C:\\Users\\Mehmood Ansari\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\obj\\",
+        "outputPath": "D:\\Projects\\Extranet API\\Extranet API\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Mehmood Ansari\\AppData\\Roaming\\NuGet\\NuGet.Config",

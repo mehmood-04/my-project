@@ -173,6 +173,9 @@ namespace Extranet_API.Repo
             },
             commandType: CommandType.StoredProcedure);
         }
+        public string adddata(string data) {
+            return "hello";
+        }
     }
 }
 
