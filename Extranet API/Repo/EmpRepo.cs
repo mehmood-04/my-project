@@ -56,6 +56,7 @@ namespace Extranet_API.Repo
                 throw new Exception();
             }
         }
+
         public async Task<Loginresponse> empdata(int id)
         {
             using var connection = new SqlConnection(_connectionString);
@@ -175,6 +176,29 @@ namespace Extranet_API.Repo
         }
         public string adddata(string data) {
             return "hello";
+        }
+
+        public async Task<string> UpdateUser(Loginresponse model)
+        {
+            try
+            {
+                var img = imageuploader(model.Filename, model.Imgbase64);
+                using var connection = new SqlConnection(_connectionString);
+                 return await connection.ExecuteScalarAsync<string>("UpdateUser", new
+                {
+                    Name = model.name,
+                    Email = model.email,
+                    Salary = model.salary,
+                    Contact = model.contact,
+                    ImgPath = img,
+                    EmpId=model.Empid,
+                },
+                commandType: CommandType.StoredProcedure);
+            }
+            catch
+            {
+                throw new Exception();
+            }
         }
     }
 }

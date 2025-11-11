@@ -1,7 +1,11 @@
 {
   "Files": [
     {
-      "Id": "C:\\Users\\Mehmood Ansari\\source\\repos\\Extranet API\\Extranet API\\wwwroot\\images\\testimg.jpg",
+      "Id": "D:\\Projects\\Extranet API\\Extranet API\\wwwroot\\images\\string",
+      "PackagePath": "staticwebassets\\images"
+    },
+    {
+      "Id": "D:\\Projects\\Extranet API\\Extranet API\\wwwroot\\images\\testimg.jpg",
       "PackagePath": "staticwebassets\\images\\testimg.jpg"
     },
     {

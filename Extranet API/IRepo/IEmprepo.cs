@@ -10,5 +10,6 @@ namespace Extranet_API.IRepo
         Task<string> UpdateIsQrCodeFlag(string email);
         Task<bool> VerifyCode(string Email, string code);
         Task<string> GetUserSecret(string email);
+        Task<string> UpdateUser(Loginresponse model);
     }
 }

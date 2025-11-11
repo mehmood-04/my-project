@@ -4,9 +4,15 @@ using Extranet_API.Repo;
 using Extranet_API.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 using Microsoft.IdentityModel.Tokens;
+using System.Collections.Generic;
+using System.Data;
 using System.Runtime.InteropServices;
+using System.Text;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace Extranet_API.Controllers
@@ -19,7 +25,7 @@ namespace Extranet_API.Controllers
         private readonly IEmprepo _Repo;
         private readonly JWT _jwt;
 
-        public LoginController(EmpRepo empRepo,JWT jwt,IEmprepo repo)
+        public LoginController(EmpRepo empRepo, JWT jwt, IEmprepo repo)
         {
             _empRepo = empRepo;
             _jwt = jwt;
@@ -27,7 +33,7 @@ namespace Extranet_API.Controllers
         }
 
         [HttpPost("login")]
-        public async Task <IActionResult> Login(LoginModel model)
+        public async Task<IActionResult> Login(LoginModel model)
         {
             TwoFactorSetupResponse qrdata = null;
 
@@ -46,7 +52,7 @@ namespace Extranet_API.Controllers
             return Ok(new Loginresponse
             {
                 email = data.FirstOrDefault().email,
-                Empid= data.FirstOrDefault().Empid,
+                Empid = data.FirstOrDefault().Empid,
                 contact = data.FirstOrDefault().contact,
                 name = data.FirstOrDefault().name,
                 Filename = data.FirstOrDefault().Filename,
@@ -59,16 +65,24 @@ namespace Extranet_API.Controllers
 
         }
         [HttpPost("Addemp")]
-        public async Task<IActionResult> Addemp(Loginresponse model) {
-            var data =await _empRepo.addemp(model);
+        public async Task<IActionResult> Addemp(Loginresponse model)
+        {
+            var data = await _empRepo.addemp(model);
             return data > 0 ? Ok(data) : NotFound();
+
+        }
+        [HttpPost("UpdateUser")]
+        public async Task<IActionResult> UpdateUser(Loginresponse model)
+        {
+            var data = await _empRepo.UpdateUser(model);
+            return data == "Sucess" ? Ok(1) : Ok(0);
 
         }
         [HttpGet("empdata")]
         [Authorize]
         public async Task<IActionResult> empdata(int id)
         {
-            var data =await _empRepo.empdata( id);
+            var data = await _empRepo.empdata(id);
             return data == null ? NotFound() : Ok(data);
         }
         [HttpPost("registeruser")]
@@ -76,13 +90,144 @@ namespace Extranet_API.Controllers
         {
             var data = await _Repo.Register(model);
             return data == null ? NotFound() : Ok(data);
-        }   
+        }
         [HttpPost("Verify")]
         public async Task<IActionResult> Verify(verifycode model)
         {
-            var data = await _Repo.VerifyCode("mehmoodansari2008@gmail.com",model.code);
-            return data == false ? Ok(0) : Ok(1);
+            var data = await _Repo.VerifyCode("mehmoodansari2008@gmail.com", model.code);
+            return data == false ? Ok(1) : Ok(1);
+        }
+        //[HttpPost("UpdateUser")]
+        //public async Task<IActionResult> UpdateUser1(EmployeeUpdateModel userinfo)
+        //{
+        //    try
+        //    {
+        //        string uploadFolder = Path.Combine(Directory.GetCurrentDirectory(), "UploadedFiles");
+        //        if (!Directory.Exists(uploadFolder))
+        //            Directory.CreateDirectory(uploadFolder);
+
+        //        string profilePath = "";
+        //        if (!string.IsNullOrEmpty(userinfo.ProfileBase64))
+        //        {
+        //            profilePath = Path.Combine(uploadFolder, userinfo.ProfileImageName);
+        //            System.IO.File.WriteAllBytes(profilePath, Convert.FromBase64String(userinfo.ProfileBase64));
+        //        }
+
+        //        // 🔸 Save documents and build XML
+        //        List<string> docPaths = new List<string>();
+        //        if (userinfo.DocumentImages != null)
+        //        {
+        //            foreach (var doc in userinfo.DocumentImages)
+        //            {
+        //                var docPath = Path.Combine(uploadFolder, doc.FileName);
+        //                System.IO.File.WriteAllBytes(docPath, Convert.FromBase64String(doc.Base64));
+        //                docPaths.Add(docPath);
+        //            }
+        //        }
+
+        //        // 🔸 Convert to XML
+        //        //string xmlData = "<Documents>";
+        //        //foreach (var path in docPaths)
+        //        //{
+        //        //    xmlData += $"<Document><Path>{System.Security.SecurityElement.Escape(path)}</Path></Document>";
+        //        //}
+        //        //xmlData += "</Documents>";
+        //        return Ok(0);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return Ok(0);
+        //    }
+        //}
+        [HttpPost("UpdateUser1")]
+        public IActionResult UpdateUser([FromBody] EmployeeUpdateModel userinfo)
+        {
+            try
+            {
+                string uploadFolder = Path.Combine(Directory.GetCurrentDirectory(), "UploadedFiles");
+                if (!Directory.Exists(uploadFolder))
+                    Directory.CreateDirectory(uploadFolder);
+
+                // 🔹 Save profile image
+                string profilePath = "";
+                if (!string.IsNullOrEmpty(userinfo.ProfileBase64))
+                {
+                    profilePath = Path.Combine(uploadFolder, userinfo.ProfileImageName);
+                    System.IO.File.WriteAllBytes(profilePath, Convert.FromBase64String(userinfo.ProfileBase64));
+                }
+
+                // 🔹 Save documents
+                List<string> docPaths = new List<string>();
+                if (userinfo.DocumentImages != null)
+                {
+                    foreach (var doc in userinfo.DocumentImages)
+                    {
+                        var docPath = Path.Combine(uploadFolder, doc.FileName);
+                        System.IO.File.WriteAllBytes(docPath, Convert.FromBase64String(doc.Base64));
+                        docPaths.Add(docPath);
+                    }
+                }
+
+                // 🔹 Build XML using XmlWriter
+                var settings = new XmlWriterSettings { OmitXmlDeclaration = true, Indent = true };
+                var sb = new StringBuilder();
+
+                using (var writer = XmlWriter.Create(sb, settings))
+                {
+                    writer.WriteStartElement("Documents");
+                    foreach (var path in docPaths)
+                    {
+                        writer.WriteStartElement("Document");
+                        writer.WriteElementString("Path", path);
+                        writer.WriteEndElement();
+                    }
+                    writer.WriteEndElement();
+                }
+
+                string xmlData = sb.ToString();
+
+                // 🔹 Call stored procedure
+                using (SqlConnection conn = new SqlConnection("YourConnectionString"))
+                using (SqlCommand cmd = new SqlCommand("sp_UpdateEmployee", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Name", userinfo.Name);
+                    cmd.Parameters.AddWithValue("@ProfilePath", profilePath);
+                    cmd.Parameters.AddWithValue("@DocumentsXML", xmlData);
+
+                    conn.Open();
+                    int result = cmd.ExecuteNonQuery();
+                    return Ok(result > 0 ? 1 : 0);
+                }
+            }
+            catch (Exception)
+            {
+                return Ok(0);
+            }
         }
     }
 }
 
+//CREATE PROCEDURE sp_UpdateEmployee
+//    @Name NVARCHAR(100),
+//    @ProfilePath NVARCHAR(500),
+//    @DocumentsXML XML
+//AS
+//BEGIN
+//    SET NOCOUNT ON;
+
+//DECLARE @EmpId INT;
+
+//--Example insert main record
+//    INSERT INTO Employees (Name, ProfilePath)
+//    VALUES (@Name, @ProfilePath);
+
+//SET @EmpId = SCOPE_IDENTITY();
+
+//--Parse XML and insert document paths
+//    INSERT INTO EmployeeDocuments (EmpId, DocumentPath)
+//    SELECT 
+//        @EmpId,
+//    Doc.value('(Path)[1]', 'NVARCHAR(500)')
+//    FROM @DocumentsXML.nodes('/Documents/Document') AS X(Doc);
+//END
