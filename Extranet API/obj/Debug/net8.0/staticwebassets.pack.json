@@ -9,6 +9,26 @@
       "PackagePath": "staticwebassets\\images\\testimg.jpg"
     },
     {
+      "Id": "D:\\Projects\\Extranet API\\Extranet API\\wwwroot\\uploads\\101_07428f9f-0d8a-4f3a-859b-003ae95b313e.jpg",
+      "PackagePath": "staticwebassets\\uploads\\101_07428f9f-0d8a-4f3a-859b-003ae95b313e.jpg"
+    },
+    {
+      "Id": "D:\\Projects\\Extranet API\\Extranet API\\wwwroot\\uploads\\101_46018fcc-9b37-4495-9e5c-619360971117.jpg",
+      "PackagePath": "staticwebassets\\uploads\\101_46018fcc-9b37-4495-9e5c-619360971117.jpg"
+    },
+    {
+      "Id": "D:\\Projects\\Extranet API\\Extranet API\\wwwroot\\uploads\\101_4d20e74d-c140-493d-aaf5-9fad531df3ec.png",
+      "PackagePath": "staticwebassets\\uploads\\101_4d20e74d-c140-493d-aaf5-9fad531df3ec.png"
+    },
+    {
+      "Id": "D:\\Projects\\Extranet API\\Extranet API\\wwwroot\\uploads\\101_67435917-1f03-47f9-ace2-9e07bd713d88.gif",
+      "PackagePath": "staticwebassets\\uploads\\101_67435917-1f03-47f9-ace2-9e07bd713d88.gif"
+    },
+    {
+      "Id": "D:\\Projects\\Extranet API\\Extranet API\\wwwroot\\uploads\\101_9a32d6e2-56a0-42d6-acab-bd06770f3234.png",
+      "PackagePath": "staticwebassets\\uploads\\101_9a32d6e2-56a0-42d6-acab-bd06770f3234.png"
+    },
+    {
       "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.Extranet API.Microsoft.AspNetCore.StaticWebAssets.props",
       "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
     },

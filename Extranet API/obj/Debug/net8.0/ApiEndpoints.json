@@ -33,6 +33,16 @@
   },
   {
     "ContainingType": "Extranet_API.Controllers.LoginController",
+    "Method": "GetAll",
+    "RelativePath": "api/Login/GetAll",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Extranet_API.Controllers.LoginController",
     "Method": "Login",
     "RelativePath": "api/Login/login",
     "HttpMethod": "POST",
@@ -90,6 +100,22 @@
       {
         "Name": "userinfo",
         "Type": "Extranet_API.Model.EmployeeUpdateModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Extranet_API.Controllers.LoginController",
+    "Method": "UploadBase64",
+    "RelativePath": "api/Login/UploadBase64",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "Extranet_API.Model.ImageUploadDto",
         "IsRequired": true
       }
     ],

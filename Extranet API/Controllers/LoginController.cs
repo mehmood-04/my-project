@@ -204,30 +204,52 @@ namespace Extranet_API.Controllers
             {
                 return Ok(0);
             }
+
         }
+        [HttpPost("UploadBase64")]
+        public IActionResult UploadBase64([FromBody] ImageUploadDto model)
+        {
+            if (string.IsNullOrEmpty(model.Base64))
+                return BadRequest();
+
+            byte[] imageBytes = Convert.FromBase64String(model.Base64);
+
+            string ext = Path.GetExtension(model.FileName);
+            string uniqueName = $"{model.UserId}_{Guid.NewGuid()}{ext}";
+
+            string folder = Path.Combine(Directory.GetCurrentDirectory(),
+                                         "wwwroot/uploads");
+
+            if (!Directory.Exists(folder))
+                Directory.CreateDirectory(folder);
+
+            string fullPath = Path.Combine(folder, uniqueName);
+            System.IO.File.WriteAllBytes(fullPath, imageBytes);
+
+            string dbPath = "/uploads/" + uniqueName;
+            // Save dbPath in DB
+
+            return Ok(dbPath);
+        }
+        [HttpGet("GetAll")]
+        public IActionResult GetAll()
+        {
+            string folderPath = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "wwwroot/uploads"
+            );
+
+            if (!Directory.Exists(folderPath))
+                return Ok(new List<string>());
+
+            var files = Directory.GetFiles(folderPath);
+
+            var imagePaths = files.Select(file =>
+                "/uploads/" + Path.GetFileName(file)
+            ).ToList();
+
+            return Ok(imagePaths);
+        }
+
     }
 }
-
-//CREATE PROCEDURE sp_UpdateEmployee
-//    @Name NVARCHAR(100),
-//    @ProfilePath NVARCHAR(500),
-//    @DocumentsXML XML
-//AS
-//BEGIN
-//    SET NOCOUNT ON;
-
-//DECLARE @EmpId INT;
-
-//--Example insert main record
-//    INSERT INTO Employees (Name, ProfilePath)
-//    VALUES (@Name, @ProfilePath);
-
-//SET @EmpId = SCOPE_IDENTITY();
-
-//--Parse XML and insert document paths
-//    INSERT INTO EmployeeDocuments (EmpId, DocumentPath)
-//    SELECT 
-//        @EmpId,
-//    Doc.value('(Path)[1]', 'NVARCHAR(500)')
-//    FROM @DocumentsXML.nodes('/Documents/Document') AS X(Doc);
-//END

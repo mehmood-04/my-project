@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Extranet API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+648e1ce94f2d579bbe9be6aa7df51168b29521cd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+481ec00a74a94dfa6ab4245fa5ad8d9799cd3cae")]
 [assembly: System.Reflection.AssemblyProductAttribute("Extranet API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Extranet API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
